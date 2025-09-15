@@ -1,199 +1,241 @@
-        *{
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
 
-        body{
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            background-color: #1877f2;
-        }
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #1877f2;
+    padding: 20px; /* pour éviter que ça colle aux bords sur mobile */
+}
 
-        .form_connection_inscription{
-            display: flex;
-            background-color: #fff;
-            flex-direction: column;
-            width: 400px;
-            padding: 30px;
-            border-radius: 6px;
-            box-shadow: 0 0 10px 0 rgba(0, 0, 0 ,0.1);
-        }
+/* Formulaire */
+.form_connection_inscription{
+    display: flex;
+    background-color: #fff;
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px; /* limite sur grand écran */
+    padding: 30px;
+    border-radius: 6px;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0 ,0.1);
+}
 
-        .form_connection_inscription .message_error{
-            color:red;
-            font-size: 14px;
-            margin-top: 10px;
-        }
+.form_connection_inscription .message_error{
+    color:red;
+    font-size: 14px;
+    margin-top: 10px;
+}
 
-        .form_connection_inscription label{
-            margin: 2px 0;
-        }
+.form_connection_inscription label{
+    margin: 2px 0;
+}
 
-        .form_connection_inscription input{
-            padding: 5px;
-            outline: 0;
-            border-radius: 5px;
-            border: 1px solid #999;
-        }
+.form_connection_inscription input{
+    padding: 10px;
+    outline: 0;
+    border-radius: 5px;
+    border: 1px solid #999;
+}
 
-        .form_connection_inscription input[type='submit']{
-            background-color: #1877f2;
-            margin-top: 20px;
-            color: #fff;
-            border: none;
-            cursor: pointer;
-        }
+.form_connection_inscription input[type='submit']{
+    background-color: #1877f2;
+    margin-top: 20px;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
 
-        .form_connection_inscription .link{
-            margin-top: 10px;
-            font-size: 14px;
-            text-align: center;
-        }
+.form_connection_inscription .link{
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: center;
+}
 
-        .link a{
-            text-decoration: none;
-            color: #1877f2;
-        }
+.link a{
+    text-decoration: none;
+    color: #1877f2;
+}
 
-        .link a:hover{
-            text-decoration: underline;
-        }
+.link a:hover{
+    text-decoration: underline;
+}
 
-        .password-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
+/* Password eye */
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.password-container input {
+    width: 100%;
+    padding-right: 40px; /* espace pour l’œil */
+}
+.password-container .toggle-password {
+    position: absolute;
+    right: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    display: none; /* caché par défaut */
+} 
 
-        .password-container input {
-            width: 100%;
-            padding-right: 30px; /* espace pour l’œil */
-        }
+/* Chat */
+.chat{
+    background-color: #2c0dcb;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px 0 rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+}
 
-        .password-container .toggle-password {
-            position: absolute;
-            right: 10px;
-            cursor: pointer;
-            font-size: 18px;
-            display: none; /* caché par défaut */
-        } 
+.button_email{
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.deconnexion_btn{
+    background-color: #1877f2;
+    color: #fff;
+    padding: 5px 20px;
+    border: 1px solid #1877f2;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+}
 
-        /* Chat CSS */
+/* Zone des messages */
+.message_box{
+    min-height: 360px;
+    max-height: 360px;
+    width: 100%;
+    margin: 10px 0;
+    overflow: auto;
+    padding: 5px 10px;
+    border-top: 1px solid #999;
+}
+.message_box .message{
+    color: #fff;
+    margin-bottom: 15px;
+    padding: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    max-width: 85%; /* adaptatif */
+    word-wrap: break-word;
+}
+.message_box .message span{
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+}
+.message_box p{
+    word-break: break-word;
+    font-size: 13px;
+}
 
-        .chat{
-            background-color: #2c0dcb;
-            padding: 15px;
-            border-radius: 6px;
-            box-shadow: 0 10px 40px 0 rgba(0,0,0,0.1);
-        }
+.your_message{
+    background-color: #110074;
+    border: 1px solid #1877f2;
+    border-radius: 10px 10px 10px 0;
+    color: #fff;
+}
+.your_message span{
+    color: #fff;
+}
+.other_message{
+    background-color: #00a6cb;
+    border: 1px solid #999;
+    border-radius: 10px 10px 0 10px;
+    margin-left: auto;
+}
+.other_message span{
+    color: #333;
+}
+.date{
+    color: #ccc;
+}
 
-        .button_email{
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+/* Zone d'envoi */
+.send_message{
+    border-top: 1px solid #999;
+    display: flex;
+    flex-direction: column;
+    padding:10px;
+}
+.send_message textarea{
+    width: 100%;
+    resize: none;
+    border-radius: 6px;
+    outline:none;
+    padding:5px;
+    font-size:13px;
+    background-color: #333334;
+    color: #fff;
+}
+.send_message input[type='submit']{
+    width: 100%;
+    padding: 10px 0;
+    margin-top: 10px;
+    border-radius: 6px;
+    background-color: #1877f2;
+    color: #fff;
+    border:1px solid #1877f2 ;
+    cursor: pointer;
+}
 
-        }
-        .deconnexion_btn{
-            background-color: #1877f2;
-            color: #fff;
-            padding: 5px 20px;
-            border: 1px solid #1877f2;
-            text-decoration: none;
-            border-radius: 6px;
-            font-size: 13px;
-        }
-        .message_box{
-            min-height:360px ;
-            max-height: 360px;
-            min-width: 400px;
-            margin: 10px;
-            overflow: auto;
-            padding: 5px 10px;
-            border-top: 1px solid #999;
-        }
-        .message_box .message{
-            color: #fff;
-            margin-bottom: 15px;
-            padding: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            width: 350px;
-        }
-        .message_box .message span{
-            color: #fff;
-            font-weight: bold;
-            font-size: 14px;
-        }
+.message_inscription{
+    padding: 10px 0;
+    margin: 5px 0;
+    text-align: center;
+    color: #fff;
+    font-size: 12px;
+    border-radius:6px;
+    background-color: green;
+}
 
-        .message_box p{
-            word-break: break-all;
-            font-size: 13px;
-        }
+/* --------- RESPONSIVE --------- */
+@media (max-width: 768px) {
+    .form_connection_inscription {
+        padding: 20px;
+        width: 100%;
+    }
 
-        .your_message{
-            background-color: #110074;
-            border: 1px solid #1877f2;
-            border-radius: 10px 10px 10px 0;
-            color: #fff;
-        }
+    .chat {
+        padding: 10px;
+        width: 100%;
+    }
 
-         .your_message span{
-            color: #fff;
-         }
+    .message_box {
+        min-height: 250px;
+        max-height: 250px;
+    }
 
-         .other_message{
-            background-color: #00a6cb;
-            border: 1px solid #999;
-            border-radius: 10px 10px 0 10px;
-            margin-left: auto;
-         }
+    .message_box .message {
+        font-size: 12px;
+        max-width: 100%;
+    }
+}
 
-         .other_message span{
-            color: #333;
-         }
-         .date{
-            color: #ccc;
-         }
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
 
-         .send_message{
-            border-top: 1px solid #999;
-            display: flex;
-            flex-direction: column;
-            padding:10px;
-         }
+    .form_connection_inscription {
+        padding: 15px;
+    }
 
-         .send_message textarea{
-            width: 100%;
-            resize: none;
-            border-radius: 6px;
-            outline:none;
-            padding:5px;
-            font-size:13px;
-            background-color: #333334;
-            color: #fff;
-         }
+    .deconnexion_btn {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
 
-         .send_message input[type='submit']{
-            width: 100%;
-            padding: 5px 0;
-            margin-top: 10px;
-            border-radius: 6px;
-            background-color: #1877f2;
-            color: #fff;
-            border:1px solid #1877f2 ;
-            cursor: pointer;
-         }
-
-         .message_inscription{
-            padding: 10px 0;
-            margin: 5px 0;
-            text-align: center;
-            color: #fff;
-            font-size: 12px;
-            border-radius:6px;
-            background-color: green;
-         }
+    .send_message textarea {
+        font-size: 12px;
+    }
+}
